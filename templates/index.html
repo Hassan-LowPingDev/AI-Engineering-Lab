@@ -1,0 +1,529 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muhammad Hassan Ali — AI Engineering Lab</title>
+<meta name="description" content="AI Engineer building agentic systems, RAG pipelines and LLM-powered applications. Explore live agent pipelines: Application Generator, AI Job Assistant, Deep Research, Code Generator.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/11.1.1/marked.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.0.6/purify.min.js" defer></script>
+<link rel="stylesheet" href="{% static 'css/index.css' %}">
+</head>
+<body>
+
+<div class="grid-overlay" aria-hidden="true"></div>
+
+<!-- ============================================================ -->
+<!--  TOPBAR                                                       -->
+<!-- ============================================================ -->
+<header class="labbar">
+  <a href="#hero" class="labbar__mark">
+    <span class="labbar__dot" aria-hidden="true"></span>
+    hassan<span class="labbar__mark-dim">.ai-lab</span>
+  </a>
+  <nav class="labbar__nav" id="labNav">
+    <button type="button" class="lab-link" data-scroll="profile">Profile</button>
+    <button type="button" class="lab-link" data-scroll="stack">Stack</button>
+    <button type="button" class="lab-link" data-scroll="systems">Systems</button>
+    <button type="button" class="lab-link" data-scroll="about">About</button>
+  </nav>
+  <a class="labbar__cta" href="mailto:gkvobusiness@gmail.com">Get in touch</a>
+</header>
+
+<main id="top">
+
+  <!-- ============================================================ -->
+  <!--  HERO                                                         -->
+  <!-- ============================================================ -->
+  <section class="hero" id="hero">
+    <div class="hero__inner">
+
+      <div class="hero__intro">
+        <p class="eyebrow"><span class="eyebrow__pulse" aria-hidden="true"></span>online — accepting new builds</p>
+        <h1 class="hero__name">Muhammad<br>Hassan Ali</h1>
+        <p class="hero__role">AI Engineer — Agentic Systems &amp; RAG</p>
+        <p class="hero__lede">
+          I design and ship autonomous AI systems: multi-agent pipelines built on
+          LangGraph, retrieval-augmented applications, and LLM tools that plan,
+          generate, test and review their own output. Not scripts that call an API —
+          systems that reason in stages.
+        </p>
+        <div class="hero__actions">
+          <button type="button" class="btn btn--signal" data-scroll="systems">
+            <i class="bi bi-diagram-3"></i> Explore live systems
+          </button>
+          <a class="btn btn--ghost" href="https://github.com/Hassan-LowPingDev" target="_blank" rel="noopener noreferrer">
+            <i class="bi bi-github"></i> GitHub
+          </a>
+        </div>
+      </div>
+
+      <div class="hero__console" aria-hidden="true">
+        <div class="console">
+          <div class="console__bar">
+            <span class="console__dot"></span><span class="console__dot"></span><span class="console__dot"></span>
+            <span class="console__title">hassan@ai-lab: ~/pipeline</span>
+          </div>
+          <div class="console__body">
+            <p class="console__line"><span class="console__prompt">$</span> <span id="heroTyped"></span><span class="console__cursor">&#9608;</span></p>
+          </div>
+        </div>
+
+        <div class="pipeline" role="img" aria-label="Diagram of an agent pipeline: input, planner, agent, tools, output">
+          <div class="pipeline__track">
+            <div class="pipeline__pulse" id="pipelinePulse"></div>
+          </div>
+          <div class="pipeline__nodes">
+            <div class="pnode"><span class="pnode__dot"></span><span class="pnode__label">input</span></div>
+            <div class="pnode"><span class="pnode__dot"></span><span class="pnode__label">planner</span></div>
+            <div class="pnode"><span class="pnode__dot"></span><span class="pnode__label">agent</span></div>
+            <div class="pnode"><span class="pnode__dot"></span><span class="pnode__label">tools</span></div>
+            <div class="pnode"><span class="pnode__dot"></span><span class="pnode__label">output</span></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!--  PROFILE / SPEC SHEET                                         -->
+  <!-- ============================================================ -->
+  <section class="section" id="profile">
+    <div class="section__head">
+      <p class="section__eyebrow">01 — Identity</p>
+      <h2 class="section__title">Spec sheet</h2>
+    </div>
+
+    <div class="specsheet">
+      <div class="specsheet__row">
+        <span class="specsheet__key"><i class="bi bi-person"></i> name</span>
+        <span class="specsheet__value">Muhammad Hassan Ali</span>
+      </div>
+      <div class="specsheet__row">
+        <span class="specsheet__key"><i class="bi bi-envelope"></i> email</span>
+        <span class="specsheet__value">
+          <a href="mailto:gkvobusiness@gmail.com">gkvobusiness@gmail.com</a>
+          <button type="button" class="copy-btn" data-copy="gkvobusiness@gmail.com" aria-label="Copy email"><i class="bi bi-clipboard"></i></button>
+        </span>
+      </div>
+      <div class="specsheet__row">
+        <span class="specsheet__key"><i class="bi bi-telephone"></i> phone</span>
+        <span class="specsheet__value">
+          +92 331 3678826
+          <button type="button" class="copy-btn" data-copy="+923313678826" aria-label="Copy phone number"><i class="bi bi-clipboard"></i></button>
+        </span>
+      </div>
+      <div class="specsheet__row">
+        <span class="specsheet__key"><i class="bi bi-github"></i> github</span>
+        <span class="specsheet__value">
+          <a href="https://github.com/Hassan-LowPingDev" target="_blank" rel="noopener noreferrer">github.com/Hassan-LowPingDev</a>
+        </span>
+      </div>
+      <div class="specsheet__row">
+        <span class="specsheet__key"><i class="bi bi-linkedin"></i> linkedin</span>
+        <span class="specsheet__value">
+          <a href="https://www.linkedin.com/in/hassan-dec" target="_blank" rel="noopener noreferrer">linkedin.com/in/hassan-dec</a>
+        </span>
+      </div>
+      <div class="specsheet__row specsheet__row--status">
+        <span class="specsheet__key"><i class="bi bi-activity"></i> status</span>
+        <span class="specsheet__value"><span class="status-chip"><span class="status-chip__dot"></span>available for roles &amp; collaborations</span></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!--  STACK / SKILLS                                               -->
+  <!-- ============================================================ -->
+  <section class="section" id="stack">
+    <div class="section__head">
+      <p class="section__eyebrow">02 — Stack</p>
+      <h2 class="section__title">Technologies &amp; skills</h2>
+      <p class="section__sub">Grouped by where they sit in a running system, not alphabetically.</p>
+    </div>
+
+    <div class="modules">
+
+      <article class="module">
+        <div class="module__tick module__tick--tl"></div><div class="module__tick module__tick--tr"></div>
+        <div class="module__tick module__tick--bl"></div><div class="module__tick module__tick--br"></div>
+        <p class="module__label"><i class="bi bi-cpu"></i> AI &amp; LLM engineering</p>
+        <div class="chip-row">
+          <span class="chip">LLMs</span><span class="chip">LangChain</span><span class="chip">Prompt Engineering</span>
+          <span class="chip">Structured Output</span><span class="chip">Groq</span><span class="chip">Gemini</span><span class="chip">Mistral</span>
+        </div>
+      </article>
+
+      <article class="module">
+        <div class="module__tick module__tick--tl"></div><div class="module__tick module__tick--tr"></div>
+        <div class="module__tick module__tick--bl"></div><div class="module__tick module__tick--br"></div>
+        <p class="module__label"><i class="bi bi-diagram-3"></i> Agentic systems</p>
+        <div class="chip-row">
+          <span class="chip">LangGraph</span><span class="chip">Multi-agent workflows</span><span class="chip">Tool use</span>
+          <span class="chip">State machines</span><span class="chip">Self-review loops</span>
+        </div>
+      </article>
+
+      <article class="module">
+        <div class="module__tick module__tick--tl"></div><div class="module__tick module__tick--tr"></div>
+        <div class="module__tick module__tick--bl"></div><div class="module__tick module__tick--br"></div>
+        <p class="module__label"><i class="bi bi-diagram-2"></i> RAG &amp; retrieval</p>
+        <div class="chip-row">
+          <span class="chip">RAG</span><span class="chip">ChromaDB</span><span class="chip">Vector databases</span>
+          <span class="chip">Embeddings</span><span class="chip">Text splitting</span>
+        </div>
+      </article>
+
+      <article class="module">
+        <div class="module__tick module__tick--tl"></div><div class="module__tick module__tick--tr"></div>
+        <div class="module__tick module__tick--bl"></div><div class="module__tick module__tick--br"></div>
+        <p class="module__label"><i class="bi bi-graph-up"></i> Machine learning</p>
+        <div class="chip-row">
+          <span class="chip">PyTorch</span><span class="chip">Scikit-learn</span><span class="chip">NLP</span><span class="chip">Deep Learning</span>
+        </div>
+      </article>
+
+      <article class="module">
+        <div class="module__tick module__tick--tl"></div><div class="module__tick module__tick--tr"></div>
+        <div class="module__tick module__tick--bl"></div><div class="module__tick module__tick--br"></div>
+        <p class="module__label"><i class="bi bi-server"></i> Backend engineering</p>
+        <div class="chip-row">
+          <span class="chip">Python</span><span class="chip">Django</span><span class="chip">Django REST Framework</span><span class="chip">REST APIs</span><span class="chip">SQL</span>
+        </div>
+      </article>
+
+      <article class="module">
+        <div class="module__tick module__tick--tl"></div><div class="module__tick module__tick--tr"></div>
+        <div class="module__tick module__tick--bl"></div><div class="module__tick module__tick--br"></div>
+        <p class="module__label"><i class="bi bi-box-seam"></i> Infrastructure &amp; tools</p>
+        <div class="chip-row">
+          <span class="chip">Docker</span><span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">CI-friendly builds</span>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!--  SYSTEMS / PROJECTS                                           -->
+  <!-- ============================================================ -->
+  <section class="section section--systems" id="systems">
+    <div class="section__head">
+      <p class="section__eyebrow">03 — Systems</p>
+      <h2 class="section__title">Live in the lab</h2>
+      <p class="section__sub">Four running systems. Pick one — the tracker shows exactly what it's doing.</p>
+    </div>
+
+    <div class="lab">
+
+      <div class="lab__selector" role="tablist" aria-label="Select a system">
+        <button class="sys-tab is-active" role="tab" aria-selected="true" data-system="app-gen">
+          <span class="sys-tab__index">01</span>
+          <span class="sys-tab__text"><span class="sys-tab__name">Application Generator</span><span class="sys-tab__desc">Idea → planned, tested, compiled app</span></span>
+          <span class="sys-tab__state" data-state-for="app-gen">idle</span>
+        </button>
+        <button class="sys-tab" role="tab" aria-selected="false" data-system="job-assistant">
+          <span class="sys-tab__index">02</span>
+          <span class="sys-tab__text"><span class="sys-tab__name">AI Job Assistant</span><span class="sys-tab__desc">Resume in → profile, jobs, tailored resume</span></span>
+          <span class="sys-tab__state" data-state-for="job-assistant">idle</span>
+        </button>
+        <button class="sys-tab" role="tab" aria-selected="false" data-system="deep-research">
+          <span class="sys-tab__index">03</span>
+          <span class="sys-tab__text"><span class="sys-tab__name">Deep Research</span><span class="sys-tab__desc">Question → sourced, synthesized report</span></span>
+          <span class="sys-tab__state" data-state-for="deep-research">idle</span>
+        </button>
+        <button class="sys-tab" role="tab" aria-selected="false" data-system="code-gen">
+          <span class="sys-tab__index">04</span>
+          <span class="sys-tab__text"><span class="sys-tab__name">Code Generator</span><span class="sys-tab__desc">Request → generated, reviewed code</span></span>
+          <span class="sys-tab__state" data-state-for="code-gen">idle</span>
+        </button>
+      </div>
+
+      <div class="lab__stage">
+
+        <!-- ============= APPLICATION GENERATOR ============= -->
+        <div class="system-panel is-active" id="panel-app-gen" role="tabpanel">
+          <div class="tracker" data-tracker="app-gen">
+            <div class="tracker__node" data-node="0"><span class="tracker__dot"></span><span class="tracker__label">Planner</span></div>
+            <div class="tracker__node" data-node="1"><span class="tracker__dot"></span><span class="tracker__label">Task decomposition</span></div>
+            <div class="tracker__node" data-node="2"><span class="tracker__dot"></span><span class="tracker__label">Unit generator</span></div>
+            <div class="tracker__node" data-node="3"><span class="tracker__dot"></span><span class="tracker__label">Code testing</span></div>
+            <div class="tracker__node" data-node="4"><span class="tracker__dot"></span><span class="tracker__label">Reviewer</span></div>
+            <div class="tracker__node" data-node="5"><span class="tracker__dot"></span><span class="tracker__label">Compiler</span></div>
+          </div>
+
+          <div class="panel-grid">
+            <div class="panel-io">
+              <label class="field-label" for="agIdea">Application idea</label>
+              <textarea id="agIdea" class="textarea" rows="3" placeholder="A streamlit app that tracks daily water intake and shows a weekly chart">A streamlit app that tracks daily water intake and shows a weekly chart</textarea>
+              <button type="button" class="btn btn--signal btn--block" id="agRunBtn">
+                <i class="bi bi-play-fill"></i> Generate application
+              </button>
+              <p class="panel-note">This is a frontend simulation of the real LangGraph pipeline in <code>APPLICATION_GENERATOR.py</code> — plan, generate units, test, review, compile.</p>
+            </div>
+
+            <div class="panel-output" id="agOutput">
+              <div class="panel-output__empty">
+                <i class="bi bi-diagram-3"></i>
+                <p>Run the planner to see the structure, tasks and compiled application appear here.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============= AI JOB ASSISTANT (real system) ============= -->
+        <div class="system-panel" id="panel-job-assistant" role="tabpanel">
+          <div class="tracker" data-tracker="job-assistant">
+            <div class="tracker__node" data-node="0"><span class="tracker__dot"></span><span class="tracker__label">Upload</span></div>
+            <div class="tracker__node" data-node="1"><span class="tracker__dot"></span><span class="tracker__label">Profile</span></div>
+            <div class="tracker__node" data-node="2"><span class="tracker__dot"></span><span class="tracker__label">Jobs</span></div>
+            <div class="tracker__node" data-node="3"><span class="tracker__dot"></span><span class="tracker__label">Resume</span></div>
+            <div class="tracker__node" data-node="4"><span class="tracker__dot"></span><span class="tracker__label">Chat</span></div>
+          </div>
+
+          <div class="ja">
+            <nav class="ja__nav" id="jaNav">
+              <button type="button" class="ja-link is-active" data-nav="upload">Upload</button>
+              <button type="button" class="ja-link" data-nav="profile">Profile</button>
+              <button type="button" class="ja-link" data-nav="jobs">Jobs</button>
+              <button type="button" class="ja-link" data-nav="resume">Resume</button>
+              <button type="button" class="ja-link" data-nav="chat">Chat</button>
+            </nav>
+
+            <div class="ja__body">
+
+              <!-- UPLOAD -->
+              <section class="ja-screen ja-screen--active" id="screen-upload">
+                <p class="panel-note">Upload a resume or describe your background — a real request goes to the Django backend and returns a structured profile.</p>
+                <div class="ja-panel dropzone" id="dropzone" tabindex="0" role="button" aria-label="Upload resume file">
+                  <input type="file" id="fileInput" accept=".pdf,.docx,.txt" hidden>
+                  <i class="bi bi-cloud-arrow-up dropzone__icon" aria-hidden="true"></i>
+                  <p class="dropzone__title">Drop your resume here</p>
+                  <p class="dropzone__hint">PDF, DOCX or TXT</p>
+                  <button type="button" class="btn btn--ghost" id="browseBtn">Browse file</button>
+                  <p class="dropzone__filename" id="fileName" hidden><i class="bi bi-file-earmark-check"></i> <span></span></p>
+                </div>
+                <div class="or-divider"><span>or</span></div>
+                <label class="field-label" for="chatInput">Describe your background</label>
+                <textarea id="chatInput" class="textarea" rows="4" placeholder="I am a backend developer with 3 years of experience in Django, PostgreSQL and REST APIs..."></textarea>
+                <button class="btn btn--signal btn--block" id="analyzeBtn">Analyze profile</button>
+              </section>
+
+              <!-- PROFILE -->
+              <section class="ja-screen" id="screen-profile" hidden>
+                <div class="empty-state" id="profileEmpty">
+                  <p class="empty-state__text">Upload a resume or introduction to see your profile.</p>
+                  <button class="btn btn--signal" data-nav="upload">Go to upload</button>
+                </div>
+                <div id="profileContent" hidden>
+                  <div class="ja-grid" id="profileGrid">
+                    <article class="ja-card ja-card--identity">
+                      <div class="identity__top">
+                        <div>
+                          <p class="ja-card__label">Candidate</p>
+                          <h3 class="identity__name" id="pName">&mdash;</h3>
+                          <p class="identity__role" id="pRole">&mdash;</p>
+                          <div class="tag-row" id="pSecondaryRoles"></div>
+                        </div>
+                        <span class="badge" id="pExperience">&mdash;</span>
+                      </div>
+                      <div class="identity__meta">
+                        <dt>Education</dt>
+                        <dd id="pEducation">&mdash;</dd>
+                      </div>
+                    </article>
+                    <article class="ja-card"><p class="ja-card__label">Summary</p><p class="ja-card__body" id="pSummary">&mdash;</p></article>
+                    <article class="ja-card"><p class="ja-card__label">Skills</p><div class="tag-row" id="pSkills"></div></article>
+                    <article class="ja-card"><p class="ja-card__label">Projects</p><div class="stack-list" id="pProjects"></div></article>
+                    <article class="ja-card"><p class="ja-card__label">Achievements</p><ul class="bullet-list" id="pAchievements"></ul></article>
+                    <article class="ja-card"><p class="ja-card__label">Preferred locations</p><div class="tag-row tag-row--outline" id="pLocations"></div></article>
+                    <article class="ja-card"><p class="ja-card__label">Work type</p><div class="tag-row tag-row--outline" id="pWorkType"></div></article>
+                    <article class="ja-card"><p class="ja-card__label">Keywords</p><div class="tag-row tag-row--mono" id="pKeywords"></div></article>
+                  </div>
+                  <div class="action-row">
+                    <button class="btn btn--signal" id="findJobsBtn">Get jobs</button>
+                    <button class="btn btn--ghost" id="optimizeResumeBtn">Optimize resume</button>
+                    <button class="btn btn--text" data-nav="chat">Ask the assistant</button>
+                  </div>
+                </div>
+              </section>
+
+              <!-- JOBS -->
+              <section class="ja-screen" id="screen-jobs" hidden>
+                <div class="empty-state" id="jobsEmptyNoProfile">
+                  <p class="empty-state__text">Upload a resume first so we know what to search for.</p>
+                  <button class="btn btn--signal" data-nav="upload">Go to upload</button>
+                </div>
+                <div class="empty-state" id="jobsEmptyNoJobs" hidden>
+                  <p class="empty-state__text">You haven't searched for jobs yet.</p>
+                  <button class="btn btn--signal" id="findJobsCta">Find matching jobs</button>
+                </div>
+                <div id="jobsContent" hidden>
+                  <div class="jobs-group">
+                    <p class="jobs-group__label">Best match</p>
+                    <div class="jobs-grid" id="primaryJobs"></div>
+                  </div>
+                  <div class="jobs-group" id="secondaryJobsWrap" hidden>
+                    <p class="jobs-group__label">Also worth a look</p>
+                    <div class="jobs-grid" id="secondaryJobs"></div>
+                  </div>
+                  <div class="action-row">
+                    <button class="btn btn--ghost" data-nav="profile">Back to profile</button>
+                    <button class="btn btn--signal" id="optimizeResumeBtnJobs">Optimize resume</button>
+                    <button class="btn btn--text" data-nav="chat">Ask the assistant</button>
+                  </div>
+                </div>
+              </section>
+
+              <!-- RESUME -->
+              <section class="ja-screen" id="screen-resume" hidden>
+                <div class="empty-state" id="resumeEmptyNoProfile">
+                  <p class="empty-state__text">Upload a resume first so we have something to optimize.</p>
+                  <button class="btn btn--signal" data-nav="upload">Go to upload</button>
+                </div>
+                <div class="empty-state" id="resumeEmptyNoResume" hidden>
+                  <p class="empty-state__text">You haven't generated an optimized resume yet.</p>
+                  <button class="btn btn--signal" id="optimizeResumeCta">Optimize resume</button>
+                </div>
+                <div id="resumeContent" hidden>
+                  <div class="resume-success">
+                    <div class="success-badge"><i class="bi bi-check-lg"></i></div>
+                    <p class="section__sub">Your ATS-friendly resume has been generated and downloaded.</p>
+                    <div class="resume-success__actions">
+                      <button class="btn btn--signal" id="downloadAgainBtn">Download again</button>
+                      <button class="btn btn--ghost" data-nav="profile">Back to profile</button>
+                      <button class="btn btn--ghost" data-nav="jobs">View jobs</button>
+                      <button class="btn btn--text" data-nav="chat">Ask the assistant</button>
+                    </div>
+                  </div>
+                  <div class="resume-preview" id="resumePreviewWrap" hidden>
+                    <iframe id="resumePreviewFrame" title="Optimized resume preview"></iframe>
+                  </div>
+                </div>
+              </section>
+
+              <!-- CHAT -->
+              <section class="ja-screen ja-screen--chat" id="screen-chat" hidden>
+                <div class="empty-state" id="chatEmptyNoProfile">
+                  <p class="empty-state__text">Upload a resume first so the assistant has context to work with.</p>
+                  <button class="btn btn--signal" data-nav="upload">Go to upload</button>
+                </div>
+                <div class="chat-panel" id="chatContent" hidden>
+                  <div class="chat-log" id="chatLog">
+                    <div class="chat-empty" id="chatEmpty">Ask a question to get started &mdash; e.g. "What should I improve in my resume?"</div>
+                  </div>
+                  <form class="chat-composer" id="chatForm">
+                    <textarea id="chatMessageInput" class="chat-composer__input" rows="1" placeholder="Message the assistant…"></textarea>
+                    <button type="submit" class="btn btn--signal chat-composer__send" id="chatSendBtn" aria-label="Send message"><i class="bi bi-arrow-up"></i></button>
+                  </form>
+                </div>
+              </section>
+
+            </div>
+          </div>
+        </div>
+
+        <!-- ============= DEEP RESEARCH ============= -->
+        <div class="system-panel" id="panel-deep-research" role="tabpanel">
+          <div class="tracker" data-tracker="deep-research">
+            <div class="tracker__node" data-node="0"><span class="tracker__dot"></span><span class="tracker__label">Question received</span></div>
+            <div class="tracker__node" data-node="1"><span class="tracker__dot"></span><span class="tracker__label">Query planning</span></div>
+            <div class="tracker__node" data-node="2"><span class="tracker__dot"></span><span class="tracker__label">Searching sources</span></div>
+            <div class="tracker__node" data-node="3"><span class="tracker__dot"></span><span class="tracker__label">Source analysis</span></div>
+            <div class="tracker__node" data-node="4"><span class="tracker__dot"></span><span class="tracker__label">Synthesis</span></div>
+            <div class="tracker__node" data-node="5"><span class="tracker__dot"></span><span class="tracker__label">Report</span></div>
+          </div>
+
+          <div class="panel-grid">
+            <div class="panel-io">
+              <label class="field-label" for="drQuery">Research question</label>
+              <textarea id="drQuery" class="textarea" rows="3" placeholder="Research the impact of AI agents on software development">Research the impact of AI agents on software development</textarea>
+              <button type="button" class="btn btn--signal btn--block" id="drRunBtn"><i class="bi bi-search"></i> Run research</button>
+              <p class="panel-note">Simulates the classify → plan → fan-out search → synthesize flow in <code>DEEP_RESEARCH.py</code>.</p>
+            </div>
+            <div class="panel-output" id="drOutput">
+              <div class="panel-output__empty">
+                <i class="bi bi-search"></i>
+                <p>Run the agent to see query planning, sources and a synthesized report appear here.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============= CODE GENERATOR ============= -->
+        <div class="system-panel" id="panel-code-gen" role="tabpanel">
+          <div class="tracker" data-tracker="code-gen">
+            <div class="tracker__node" data-node="0"><span class="tracker__dot"></span><span class="tracker__label">Requirement analysis</span></div>
+            <div class="tracker__node" data-node="1"><span class="tracker__dot"></span><span class="tracker__label">Code generation</span></div>
+            <div class="tracker__node" data-node="2"><span class="tracker__dot"></span><span class="tracker__label">Validation</span></div>
+            <div class="tracker__node" data-node="3"><span class="tracker__dot"></span><span class="tracker__label">Review</span></div>
+          </div>
+
+          <div class="panel-grid">
+            <div class="panel-io">
+              <label class="field-label" for="cgQuery">Coding request</label>
+              <textarea id="cgQuery" class="textarea" rows="3" placeholder="Create a FastAPI endpoint for user authentication">Create a FastAPI endpoint for user authentication</textarea>
+              <button type="button" class="btn btn--signal btn--block" id="cgRunBtn"><i class="bi bi-code-slash"></i> Generate code</button>
+              <p class="panel-note">Simulates the generate → compile-test → review loop in <code>CODE_GENERATOR.py</code>.</p>
+            </div>
+            <div class="panel-output" id="cgOutput">
+              <div class="panel-output__empty">
+                <i class="bi bi-code-slash"></i>
+                <p>Run the generator to see a reviewed, tested code result appear here.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!--  CLOSING STATEMENT                                            -->
+  <!-- ============================================================ -->
+  <section class="closing" id="about">
+    <p class="section__eyebrow">04 — Why</p>
+    <p class="closing__statement">
+      I don't just call an LLM API and ship it. I build systems that
+      <span class="closing__accent">plan their own steps</span>, retrieve the right
+      context, <span class="closing__accent">generate, test and review their own work</span>,
+      and recover when a model runs out of quota — because a real agent has to keep
+      running when the first plan doesn't hold.
+    </p>
+    <p class="closing__sub">That's the difference between a demo and a system you can depend on.</p>
+    <div class="closing__actions">
+      <a class="btn btn--signal" href="mailto:gkvobusiness@gmail.com"><i class="bi bi-envelope"></i> Start a conversation</a>
+      <button type="button" class="btn btn--ghost" data-scroll="systems"><i class="bi bi-arrow-up"></i> Back to the lab</button>
+    </div>
+  </section>
+
+</main>
+
+<footer class="labfooter">
+  <p>&copy; 2026 Muhammad Hassan Ali. Built with Django, LangChain &amp; LangGraph.</p>
+  <div class="labfooter__links">
+    <a href="mailto:gkvobusiness@gmail.com" aria-label="Email"><i class="bi bi-envelope"></i></a>
+    <a href="https://github.com/Hassan-LowPingDev" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="bi bi-github"></i></a>
+    <a href="https://www.linkedin.com/in/hassan-dec" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+  </div>
+</footer>
+
+<!-- ================= LOADING OVERLAY ================= -->
+<div class="loading-overlay" id="loadingOverlay" hidden>
+  <div class="spinner"></div>
+  <p class="loading-overlay__text" id="loadingText">Analyzing your profile…</p>
+</div>
+
+<div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+<script src="{% static 'js/index.js' %}"></script>
+</body>
+</html>
